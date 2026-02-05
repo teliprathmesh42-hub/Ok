@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जिल्हा परिषद अधिकृत पोर्टल</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --p-blue: #003366; --s-green: #28a745; --light: #f8f9fa; }
+        body { font-family: 'Arial', sans-serif; background: #eef2f3; margin: 0; padding: 15px; }
+        .container { max-width: 950px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+        
+        /* Logo Styling */
+        .logo-container { text-align: center; margin-bottom: 5px; }
+        .logo-container img { width: 80px; height: auto; display: block; margin: 0 auto; }
+
+        /* Algerian Font Style */
+        h1 { 
+            text-align: center; color: var(--p-blue); border-bottom: 4px solid var(--s-green); 
+            padding-bottom: 15px; margin-top: 5px; font-family: 'Cinzel', serif; 
+            font-size: 2.2rem; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .dept-banner { background: var(--p-blue); color: white; padding: 12px; margin: 25px 0 10px; border-radius: 6px; font-weight: bold; font-size: 18px; }
+        .sub-point-box { border: 1px solid #ddd; margin-bottom: 10px; border-radius: 8px; overflow: hidden; background: #fff; }
+        .sub-header { padding: 15px; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; color: #333; }
+        .sub-header:hover { background: #f9f9f9; }
+        .sub-header:after { content: '▼'; font-size: 14px; color: var(--s-green); }
+
+        .form-area { display: none; padding: 25px; background: #fafafa; border-top: 2px solid #eee; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full { grid-column: span 2; }
+        
+        .section-label { background: #e9ecef; padding: 10px 15px; font-weight: bold; border-left: 5px solid var(--p-blue); margin: 20px 0 10px; border-radius: 4px; color: var(--p-blue); }
+        
+        label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: bold; color: #444; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+        
+        .button-wrapper { width: 100%; display: flex; justify-content: center; padding: 30px 0; }
+        .btn-submit { background-color: var(--s-green); color: white; border: none; padding: 15px 60px; border-radius: 50px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-submit:hover { background-color: #218838; transform: translateY(-2px); }
+
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .full { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/200px-Emblem_of_India.svg.png" alt="Logo">
+    </div>
+
+    <h1>जिल्हा परिषद कार्य प्रणाली</h1>
+
+    <div id="main-content"></div>
+</div>
+
+<template id="complete-form-template">
+    <form>
+        <div class="section-label">१. वैयक्तिक माहिती (Personal Information)</div>
+        <div class="grid">
+            <div><label>१. पूर्ण नाव (Full Name):</label><input type="text" required></div>
+            <div><label>२. पत्ता (Address):</label><input type="text" required></div>
+            <div><label>३. जन्मतारीख (DOB):</label><input type="date" required></div>
+            <div><label>४. लिंग (Gender):</label>
+                <select required>
+                    <option value="">निवडा</option>
+                    <option>पुरुष</option>
+                    <option>स्त्री</option>
+                    <option>इतर</option>
+                </select>
+            </div>
+            <div><label>५. मोबाईल नंबर:</label><input type="tel" pattern="[0-9]{10}" placeholder="१० अंकी" required></div>
+            <div><label>६. ईमेल आयडी:</label><input type="email" required></div>
+            <div><label>७. राष्ट्रीयत्व:</label><input type="text" value="भारतीय" required></div>
+            <div><label>८. धर्म आणि जात:</label><input type="text" required></div>
+        </div>
+
+        <div class="section-label">२. शैक्षणिक आणि इतर माहिती (Educational Details)</div>
+        <div class="grid">
+            <div><label>९. शैक्षणिक पात्रता:</label><input type="text" required></div>
+            <div><label>१०. आधार कार्ड क्रमांक:</label><input type="text" pattern="[0-9]{12}" placeholder="१२ अंकी" required></div>
+            <div><label>११. पॅन कार्ड क्रमांक:</label><input type="text" required></div>
+            <div><label>१२. कामाचा अनुभव:</label><input type="text" required></div>
+            <div class="full"><label>१३. वैवाहिक स्थिती:</label>
+                <select required>
+                    <option value="">निवडा</option>
+                    <option>विवाहित</option>
+                    <option>अविवाहित</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="section-label">३. स्वाक्षरी आणि दिनांक (Declaration)</div>
+        <div class="grid">
+            <div><label>स्थळ (Place):</label><input type="text" required></div>
+            <div><label>दिनांक (Date):</label><input type="date" required></div>
+        </div>
+
+        <div class="button-wrapper">
+            <button type="submit" class="btn-submit">Final Submit</button>
+        </div>
+    </form>
+</template>
+
+<script>
+    const sections = [
+        { title: "१. शिक्षण विषयक कामे", subs: ["शाळा स्थापना व व्यवस्थापन", "शैक्षणिक साहित्य पुरवणे", "साक्षरता अभियान"] },
+        { title: "२. आरोग्य सेवा", subs: ["आरोग्य केंद्रे", "लसीकरण", "स्वच्छता"] },
+        { title: "३. कृषी विकास", subs: ["बियाणे वाटप", "शेती प्रशिक्षण", "सेंद्रिय शेती"] },
+        { title: "४. पशुसंवर्धन", subs: ["पशुवैद्यकीय दवाखाने", " पैदास केंद्रे", "अनुदान योजना"] },
+        { title: "५. पाणीपुरवठा", subs: ["नळ योजना", "विहिरी दुरुस्ती", "सांडपाणी नियोजन"] },
+        { title: "६. बांधकाम", subs: ["रस्ते बांधणी", "इमारत देखभाल", "अंगणवाडी बांधकाम"] },
+        { title: "७. समाजकल्याण", subs: ["मागासवर्गीय वसतिगृहे", "दिव्यांग मदत", "कुपोषण निर्मूलन"] },
+        { title: "८. लघुसिंचन", subs: ["पाझर तलाव", "बंधारे", "ठिबक सिंचन"] },
+        { title: "९. ग्रामीण उद्योग", subs: ["खादी ग्रामोद्योग", "बचत गट", "कौशल्य विकास"] }
+    ];
+
+    const main = document.getElementById('main-content');
+    const temp = document.getElementById('complete-form-template');
+
+    sections.forEach(dept => {
+        let banner = document.createElement('div');
+        banner.className = 'dept-banner';
+        banner.innerText = dept.title;
+        main.appendChild(banner);
+
+        dept.subs.forEach(point => {
+            let box = document.createElement('div');
+            box.className = 'sub-point-box';
+            
+            let head = document.createElement('div');
+            head.className = 'sub-header';
+            head.innerText = point;
+
+            let body = document.createElement('div');
+            body.className = 'form-area';
+            body.appendChild(temp.content.cloneNode(true));
+
+            head.onclick = () => {
+                let isOpen = body.style.display === 'block';
+                document.querySelectorAll('.form-area').forEach(f => f.style.display = 'none');
+                if(!isOpen) body.style.display = 'block';
+            };
+
+            body.querySelector('form').onsubmit = (e) => {
+                e.preventDefault();
+                alert("अभिनंदन! तुमचा अर्ज यशस्वीरित्या सादर झाला आहे.");
+            };
+
+            box.appendChild(head);
+            box.appendChild(body);
+            main.appendChild(box);
+        });
+    });
+</script>
+
+</body>
+</html>
